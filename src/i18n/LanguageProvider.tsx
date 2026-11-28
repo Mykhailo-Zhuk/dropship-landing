@@ -13,7 +13,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
         return stored
       }
     }
-    return 'uk'
+    return 'en'
   })
 
   const setLang = (newLang: Language) => {
