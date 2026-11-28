@@ -1,6 +1,36 @@
 /* Page-specific styles for MIST.UA inside the design-taste-frontend system.
    No second grid, spacing scale, type scale, button or card style. */
 
+main > section:not(.hero),
+footer.closing {
+  height: auto;
+  min-height: 0;
+  padding-block: clamp(48px, 6vw, 84px);
+}
+main > section:not(.hero) > .wrap,
+footer.closing > .wrap {
+  height: auto;
+}
+main > section:not(.hero) > .wrap > .grid.fill {
+  flex: 0 0 auto;
+  min-height: auto;
+}
+footer.closing > .wrap {
+  grid-template-rows: auto auto;
+  row-gap: var(--s-7);
+}
+@media (max-width: 639px) {
+  main > section:not(.hero),
+  footer.closing {
+    height: auto;
+    min-height: 0;
+    padding-block: 40px;
+  }
+  footer.closing > .wrap {
+    row-gap: var(--s-6);
+  }
+}
+
 button.nav__link {
   background: none;
   border: 0;

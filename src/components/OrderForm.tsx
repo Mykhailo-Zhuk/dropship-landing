@@ -168,7 +168,7 @@ export function OrderForm() {
                   type="tel"
                   autoComplete="tel"
                   inputMode="tel"
-                  pattern="[+\d\s().\-]{10,18}"
+                  pattern="[+\d\s\(\).\-]{10,18}"
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
