@@ -1,124 +1,151 @@
-// ============================================================
-// Дані товару та контенту лендінгу
-// ------------------------------------------------------------
-// Усі тексти українською. Заміни фото у public/img на реальні
-// фото товару (рекомендація: 1000x1250, формат WebP).
-// ============================================================
+import type { FaqItem, Product, ProductColor, SpecRow } from '../types'
 
-import type { Benefit, FaqItem, Product, Review } from '../types'
+export const PRODUCT_COLORS_UK: ProductColor[] = [
+  {
+    id: 'graphite',
+    label: 'Графіт',
+    hex: '#57585c',
+    image: 'assets/img/photo-f146147340.webp',
+    srcSet:
+      'assets/img/photo-f146147340-960.webp 960w, assets/img/photo-f146147340.webp 1280w',
+    width: 1280,
+    height: 1910,
+    alt: 'Худі MIST у відтінку графіт, вільний крій із капюшоном',
+  },
+  {
+    id: 'black',
+    label: 'Чорний',
+    hex: '#19191b',
+    image: 'assets/img/photo-f146147354.webp',
+    srcSet:
+      'assets/img/photo-f146147354-960.webp 960w, assets/img/photo-f146147354.webp 1280w',
+    width: 1280,
+    height: 1910,
+    alt: 'Чорне худі з щільним капюшоном крупним планом',
+  },
+  {
+    id: 'olive',
+    label: 'Олива',
+    hex: '#465140',
+    image: 'assets/img/photo-f61697262.webp',
+    srcSet:
+      'assets/img/photo-f61697262-960.webp 960w, assets/img/photo-f61697262.webp 1280w',
+    width: 1280,
+    height: 853,
+    alt: 'Оливковий верх із сірим капюшоном біля туманної води',
+  },
+  {
+    id: 'sand',
+    label: 'Пісочний',
+    hex: '#c3b8a5',
+    image: 'assets/img/photo-f146147340.webp',
+    srcSet:
+      'assets/img/photo-f146147340-960.webp 960w, assets/img/photo-f146147340.webp 1280w',
+    width: 1280,
+    height: 1910,
+    alt: 'Худі MIST вільного крою, світлий відтінок',
+  },
+]
+
+export const PRODUCT_COLORS_EN: ProductColor[] = [
+  {
+    id: 'graphite',
+    label: 'Graphite',
+    hex: '#57585c',
+    image: 'assets/img/photo-f146147340.webp',
+    srcSet:
+      'assets/img/photo-f146147340-960.webp 960w, assets/img/photo-f146147340.webp 1280w',
+    width: 1280,
+    height: 1910,
+    alt: 'MIST oversize hoodie in graphite with relaxed hood and drawstrings',
+  },
+  {
+    id: 'black',
+    label: 'Black',
+    hex: '#19191b',
+    image: 'assets/img/photo-f146147354.webp',
+    srcSet:
+      'assets/img/photo-f146147354-960.webp 960w, assets/img/photo-f146147354.webp 1280w',
+    width: 1280,
+    height: 1910,
+    alt: 'Black fleece hoodie hood close-up',
+  },
+  {
+    id: 'olive',
+    label: 'Olive',
+    hex: '#465140',
+    image: 'assets/img/photo-f61697262.webp',
+    srcSet:
+      'assets/img/photo-f61697262-960.webp 960w, assets/img/photo-f61697262.webp 1280w',
+    width: 1280,
+    height: 853,
+    alt: 'Olive outer layer paired with grey fleece hood overlooking misty water',
+  },
+  {
+    id: 'sand',
+    label: 'Sand',
+    hex: '#c3b8a5',
+    image: 'assets/img/photo-f146147340.webp',
+    srcSet:
+      'assets/img/photo-f146147340-960.webp 960w, assets/img/photo-f146147340.webp 1280w',
+    width: 1280,
+    height: 1910,
+    alt: 'MIST relaxed hoodie in light neutral tone',
+  },
+]
 
 export const PRODUCT: Product = {
   id: 'oversize-hoodie-001',
-  name: 'Худі Oversize «MIST»',
-  tagline: 'Худі oversize, яке носять щодня',
+  name: 'Худі oversize MIST',
+  tagline: 'Худі oversize з футера 400 г/м²',
   description:
-    'Щільний футер 400 г/м² з начосом усередині. Вільний оверсайз-крій, м’які манжети та глибокий капюшон. Ідеально для осені, зими та весни.',
+    'Тринитковий футер 400 г/м² з начосом усередині, вільний крій від XS до XXL і доставка Новою поштою по Україні за 1–3 дні.',
   price: 1290,
   oldPrice: 1890,
   sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
-  colors: ['Графіт', 'Пісочний', 'Олива', 'Чорний'],
-  images: [
-    '/img/hoodie-1-front.svg',
-    '/img/hoodie-2-back.svg',
-    '/img/hoodie-3-detail.svg',
-    '/img/hoodie-4-color.svg',
-    '/img/hoodie-5-model.svg',
-  ],
-  material: 'Футер 3-нитка, 400 г/м², 80% бавовна / 20% поліестер',
-  deliveryTime: '1–3 дні по Україні',
+  colors: PRODUCT_COLORS_UK,
+  material: 'Футер тринитка з начосом, 400 г/м², 80% бавовна / 20% поліестер',
+  deliveryTime: '1–3 дні Новою поштою по Україні',
 }
 
-export const BENEFITS: Benefit[] = [
-  {
-    id: 1,
-    icon: '🧵',
-    title: 'Щільний футер 400 г/м²',
-    text: 'Не просвічує, тримає форму після прань і не розтягується. Начіс усередині гріє навіть у мінус.',
-  },
-  {
-    id: 2,
-    icon: '👕',
-    title: 'Справжній oversize-крій',
-    text: 'Вільний силует, подовжений рукав і глибокий капюшон. Сидить однаково класно на будь-якій фігурі.',
-  },
-  {
-    id: 3,
-    icon: '📦',
-    title: 'Доставка 1–3 дні',
-    text: 'Відправляємо Новою поштою у день замовлення. Передплата не потрібна — оплата при отриманні.',
-  },
-  {
-    id: 4,
-    icon: '🔄',
-    title: 'Легке повернення',
-    text: 'Не підійшов розмір? Безкоштовно обміняємо або повернемо гроші протягом 14 днів.',
-  },
+export const SPECS_UK: SpecRow[] = [
+  { label: 'Тканина', value: 'Футер тринитка, 400 г/м²' },
+  { label: 'Склад', value: '80% бавовна, 20% поліестер' },
+  { label: 'Крій і розміри', value: 'Oversize, XS–XXL' },
+  { label: 'Кольори', value: 'Графіт, Чорний, Олива, Пісочний' },
+  { label: 'Доставка', value: 'Нова пошта, 1–3 дні, від 60 ₴' },
+  { label: 'Обмін і повернення', value: '14 днів безкоштовний обмін' },
 ]
 
-export const REVIEWS: Review[] = [
-  {
-    id: 1,
-    name: 'Анна',
-    city: 'Київ',
-    rating: 5,
-    text: 'Худі просто бомба! Тканина щільна, всередині м’яка. Ношу вже місяць — виглядає як нова. Розмір M сів ідеально, як на фото.',
-    verified: true,
-  },
-  {
-    id: 2,
-    name: 'Максим',
-    city: 'Львів',
-    rating: 5,
-    text: 'Замовляв на подарунок, все прийшло за 2 дні. Якість на рівні дорогих брендів, а ціна приємно здивувала. Беру ще один собі.',
-    verified: true,
-  },
-  {
-    id: 3,
-    name: 'Софія',
-    city: 'Одеса',
-    rating: 4,
-    text: 'Колір трохи світліший, ніж на фото, але виглядає дуже стильно. Капюшон глибокий, кишеня велика. Рекомендую!',
-    verified: true,
-  },
-  {
-    id: 4,
-    name: 'Дмитро',
-    city: 'Харків',
-    rating: 5,
-    text: 'Це вже третє худі з цього магазину. Тримають форму, не качаються, колір не линяє. Обслуговування топ — все швидко і по справі.',
-    verified: false,
-  },
-]
-
-export const FAQS: FaqItem[] = [
+export const FAQS_UK: FaqItem[] = [
   {
     id: 1,
     question: 'Як підібрати розмір?',
     answer:
-      'Худі має оверсайз-крій. Якщо хочеш вільний силует — бери свій звичайний розмір. Якщо хочеш більш «розслаблений» вигляд — на розмір більше. Таблиця розмірів є на фото в галереї.',
+      'Худі має вільний крій. Для стандартної oversize-посадки беріть свій звичний розмір, а для ширшого силуету — на один розмір більше.',
   },
   {
     id: 2,
-    question: 'Скільки коштує доставка?',
+    question: 'Скільки коштує доставка Новою поштою?',
     answer:
-      'Доставка Новою поштою по Україні — від 60 грн. При замовленні від 2 одиниць — безкоштовно. Відправляємо у день замовлення, орієнтовний термін 1–3 дні.',
+      'Від 60 ₴ по Україні. Від двох худі доставляємо безкоштовно; відправка в день підтвердження, термін 1–3 дні.',
   },
   {
     id: 3,
-    question: 'Як оплатити замовлення?',
+    question: 'Які способи оплати доступні?',
     answer:
-      'Два способи: оплата карткою онлайн (LiqPay / Fondy / WayForPay — захищене з’єднання) або оплата при отриманні у відділенні Нової пошти. Жодних передплат.',
+      'Оплата при отриманні у відділенні Нової пошти без передплати або оплата карткою онлайн через LiqPay, Fondy чи WayForPay.',
   },
   {
     id: 4,
-    question: 'Що якщо не підійде розмір?',
+    question: 'Що робити, якщо розмір не підійшов?',
     answer:
-      'Протягом 14 днів після отримання ти можеш обміняти товар на інший розмір або повернути гроші. Достатньо написати нам у Telegram чи Instagram.',
+      'Протягом 14 днів після отримання ми обміняємо худі на інший розмір або повернемо повну суму при збереженні бирок.',
   },
   {
     id: 5,
-    question: 'Чи можна замовити гуртом?',
+    question: 'Чи можна замовити партію гуртом?',
     answer:
-      'Так! Для гуртових замовлень від 10 одиниць діють спеціальні ціни. Напиши нам у Telegram — порахуємо за 15 хвилин.',
+      'Так, для замовлень від 10 одиниць діють гуртові ціни. Надішліть перелік розмірів через форму або пошту.',
   },
 ]

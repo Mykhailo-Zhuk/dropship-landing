@@ -1,127 +1,132 @@
-import type { Benefit, FaqItem, Product, Review } from '../types'
+import type { FaqItem, Product, SpecRow } from '../types'
 
-export type Language = 'en' | 'uk'
+export type Language = 'uk' | 'en'
 
 export interface LanguageOption {
   id: Language
   code: string
   label: string
-  flag: string
 }
 
 export interface LanguageContextValue {
   lang: Language
   setLang: (lang: Language) => void
   t: Translations
-  product: Translations['product']
+  product: Product
   languages: LanguageOption[]
 }
 
 export interface Translations {
+  meta: {
+    title: string
+    description: string
+  }
   header: {
+    skipToContent: string
+    navAria: string
+    menuAria: string
+    navHoodie: string
+    navFit: string
+    navSpecs: string
+    navFaq: string
+    megaCol1Title: string
+    megaCol1Links: Array<{ label: string; desc: string; href: string }>
+    megaCol2Title: string
+    megaCol2Links: Array<{ label: string; desc: string; href: string }>
+    megaCardTitle: string
+    megaCardDesc: string
+    megaCardAlt: string
     order: string
+    switchLangLabel: string
     languageSwitcherAria: string
   }
   hero: {
-    badge: string
-    tagline: string
-    taglineAccent: string
-    description: string
-    orderCta: string
-    viewPhotosCta: string
-    socialReviews: string
-    socialDelivery: string
-    socialPayment: string
-    materialBadgeTitle: string
-    materialBadgeDesc: string
+    title: string
+    lead: string
+    primaryCta: string
+    secondaryCta: string
+    photoAlt: string
   }
-  benefits: {
-    subtitle: string
-    titlePrefix: string
-    titleAccent: string
-    items: Benefit[]
+  details: {
+    title: string
+    lead: string
+    linkLabel: string
+    photoLeftAlt: string
+    photoLeftAria: string
+    photoRightAlt: string
+    photoRightAria: string
   }
-  gallery: {
-    subtitle: string
-    titlePrefix: string
-    titleAccent: string
-    hint: string
-    sizeTip: string
-    prevAria: string
-    nextAria: string
-    counter: (active: number, total: number) => string
-    photoAria: (index: number) => string
+  craft: {
+    title: string
+    statementBefore: string
+    statementStrong: string
+    statementAfter: string
+    photoAlt: string
   }
-  reviews: {
-    subtitle: string
-    titlePrefix: string
-    titleAccent: string
-    averageScore: string
-    verifiedBadge: string
-    items: Review[]
+  fit: {
+    title: string
+    lead: string
+    points: string[]
+    linkLabel: string
+    photoAlt: string
   }
-  faq: {
-    subtitle: string
-    titlePrefix: string
-    titleAccent: string
-    items: FaqItem[]
+  specs: {
+    title: string
+    lead: string
+    photoAlt: string
+    rows: SpecRow[]
   }
   order: {
-    subtitle: string
     title: string
-    step1: string
-    step2: string
-    step3: string
-    pricePerItem: string
-    quantity: string
+    lead: string
+    colorLabel: string
+    quantityLabel: string
     decreaseQtyAria: string
     increaseQtyAria: string
-    total: string
-    successTitle: string
-    successDesc: (name: string) => string
-    orderAgainBtn: string
+    priceUnit: string
     nameLabel: string
-    namePlaceholder: string
+    nameError: string
     phoneLabel: string
-    phonePlaceholder: string
+    phoneError: string
     sizeLabel: string
-    sizeSelectPlaceholder: string
-    colorLabel: string
-    cityLabel: string
-    cityPlaceholder: string
-    postOfficeLabel: string
-    postOfficePlaceholder: string
+    sizePlaceholder: string
+    sizeError: string
     paymentLabel: string
-    payCard: string
     payCod: string
-    payCardNote: string
+    payCard: string
+    cityLabel: string
+    cityError: string
+    branchLabel: string
+    branchError: string
+    submitCta: string
     submitting: string
-    submitBtn: (totalPrice: string) => string
-    termsText: string
-    errors: {
-      name: string
-      phone: string
-      size: string
-      city: string
-      postOffice: string
-      generic: string
-    }
+    replyNote: string
+    fixOne: string
+    fixMany: (n: number) => string
+    cardRedirectPending: string
+    paymentError: string
+  }
+  faq: {
+    title: string
+    lead: string
+    linkLabel: string
+    items: FaqItem[]
   }
   footer: {
-    brandDesc: string
-    sectionsTitle: string
-    navBenefits: string
-    navGallery: string
-    navReviews: string
-    navFaq: string
-    navOrder: string
-    contactsTitle: string
-    paymentDeliveryTitle: string
-    payCard: string
-    payCod: string
-    deliveryNp: string
+    closeTitle: string
+    closeLead: string
+    closeCta: string
+    lede: string
+    col1Title: string
+    col1Links: Array<{ label: string; href: string }>
+    col2Title: string
+    col2Links: Array<{ label: string; href: string }>
+    col3Title: string
+    col3Links: Array<{ label: string; href: string }>
+    col4Title: string
+    col4Links: Array<{ label: string; href: string }>
     copyright: (year: number) => string
-    madeIn: string
+    creditsLabel: string
   }
   product: Product
 }

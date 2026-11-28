@@ -1,114 +1,224 @@
-/* ============================================================
-   Глобальні стилі лендінгу
-   Tailwind CSS v4 — налаштування теми через директиву @theme
-   ============================================================ */
-@import 'tailwindcss';
+/* Page-specific styles for MIST.UA inside the design-taste-frontend system.
+   No second grid, spacing scale, type scale, button or card style. */
 
-@theme {
-  /* Фірмові кольори (можна змінити під свій бренд) */
-  --color-accent: #d9f24b; /* кислотний лайм — основний акцент */
-  --color-accent-dark: #b7d62e; /* акцент для hover-станів */
-  --color-ink: #101418; /* майже чорний — основний текст */
-  --color-cream: #f6f4ef; /* теплий світлий фон секцій */
-
-  /* Шрифти: Unbounded — заголовки, Manrope — основний текст */
-  --font-display: 'Unbounded', 'Manrope', system-ui, sans-serif;
-  --font-sans: 'Manrope', system-ui, -apple-system, sans-serif;
+button.nav__link {
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
 
-/* Плавний скрол до якорів (кнопки «Замовити» тощо) */
-html {
-  scroll-behavior: smooth;
+/* Give the footer initial badge the same breathing room as .nav__logo */
+.footer__mark {
+  gap: var(--s-2);
 }
 
-body {
-  font-family: var(--font-sans);
-  color: var(--color-ink);
-  background: var(--color-cream);
-  -webkit-font-smoothing: antialiased;
+/* Prevent native form controls from expanding grid tracks past 342px on phones */
+.field {
+  min-width: 0;
+}
+.field :is(input, select, textarea) {
+  min-width: 0;
+  max-width: 100%;
 }
 
-/* Відступ секцій під фіксованою шапкою при якірному скролі */
-section[id] {
-  scroll-margin-top: 88px;
+/* Details photo-pair: 4:3 open tiles with hover zoom */
+#details .tile__media {
+  --tile-ratio: 4 / 3;
 }
 
-/* Приховуємо скролбар у горизонтальному слайдері галереї */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
+/* Craft statement (word-highlight) above full-width macro fleece photograph */
+#craft .craft-head {
+  display: grid;
+  gap: var(--s-3);
+  margin-bottom: var(--s-6);
 }
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+#craft .craft-media {
+  flex: 1 1 0;
+  min-height: 240px;
+  position: relative;
+  overflow: clip;
+  border-radius: var(--r-lg);
 }
-
-/* ============================================================
-   Анімації появи секцій (клас .reveal додається через useInView)
-   ============================================================ */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: translateY(0);
+#craft .craft-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
 }
 
-/* Поява контенту Hero одразу після завантаження */
-@keyframes fade-in-up {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
+/* Specs section photograph fills the right half of the split */
+#specs .specs-media {
+  height: 100%;
+  min-height: 240px;
+  position: relative;
+  overflow: clip;
+  border-radius: var(--r-lg);
+}
+#specs .specs-media > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+/* Order section: heading, swatches, price, and 6-field form left; product photograph right */
+#order .order-col {
+  display: grid;
+  gap: var(--s-4);
+  align-content: start;
+}
+#order .order-head {
+  display: grid;
+  gap: var(--s-2);
+}
+#order .order-swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+#order .swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  height: var(--btn-h);
+  padding: 0 var(--s-4);
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 var(--t-small)/1 var(--font-text);
+  cursor: pointer;
+  transition: border-color var(--dur) var(--ease), background-color var(--dur) var(--ease);
+}
+#order .swatch:hover {
+  border-color: var(--ink);
+}
+#order .swatch[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--surface);
+}
+#order .swatch__dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in oklab, var(--ink) 28%, transparent);
+  flex: none;
+}
+#order .order-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: 1px solid var(--line);
+}
+#order .order-price {
+  display: flex;
+  align-items: baseline;
+  gap: var(--s-3);
+}
+#order .order-price__old {
+  font-size: var(--t-body);
+  color: var(--muted);
+  text-decoration: line-through;
+  font-variant-numeric: tabular-nums;
+}
+#order .qty {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+#order .qty__btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-btn);
+  border: 1px solid var(--line-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font: 500 var(--t-lead)/1 var(--font-text);
+  cursor: pointer;
+}
+#order .qty__btn:hover {
+  border-color: var(--ink);
+}
+#order .qty__val {
+  min-width: 28px;
+  text-align: center;
+  font: 500 var(--t-body)/1 var(--font-text);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Stacked layouts (<1024): let .grid.fill report its real intrinsic height so sections grow cleanly */
+@media (max-width: 1023px) {
+  main > .section > .wrap > .grid.fill {
+    flex: 0 0 auto;
+    min-height: auto;
   }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.animate-fade-in-up {
-  animation: fade-in-up 0.8s ease both;
-}
-.animation-delay-150 {
-  animation-delay: 0.15s;
-}
-.animation-delay-300 {
-  animation-delay: 0.3s;
 }
 
-/* Плавна зміна кольору кнопок */
-button,
-a {
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease,
-    transform 0.15s ease,
-    border-color 0.2s ease;
-}
-button:active {
-  transform: scale(0.97);
-}
-
-/* Доступність: відключення анімацій при prefers-reduced-motion */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* Tablet upright (640-1023) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #details .tile__media {
+    --tile-ratio: 4 / 5;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  #specs .specs-media {
+    height: auto;
+    aspect-ratio: 16 / 9;
+    margin-top: var(--s-4);
   }
-  .animate-fade-in-up {
-    animation: none;
-    opacity: 1;
-    transform: none;
+  #fit .frame--fill {
+    aspect-ratio: 16 / 9;
+    flex: none;
   }
-  button,
-  a {
-    transition: none;
+  #order .frame--fill {
+    aspect-ratio: 21 / 9;
+    flex: none;
   }
 }
 
+/* Mobile (<640): keep each section cleanly sized to its content without overflow or empty gaps */
+@media (max-width: 639px) {
+  #order {
+    --hm: 2;
+  }
+  #details .tile__media {
+    --tile-ratio: 16 / 9;
+  }
+  #craft .craft-media {
+    flex: none;
+    height: 340px;
+    min-height: 340px;
+  }
+  #fit .rows > li {
+    padding-block: var(--s-2);
+  }
+  #fit .frame--fill {
+    flex: none;
+    height: 260px;
+    min-height: 260px;
+  }
+  #specs .rows > li {
+    padding-block: var(--s-2);
+  }
+  #specs .specs-media {
+    height: 260px;
+    min-height: 260px;
+    margin-top: var(--s-3);
+  }
+  #faq .faq > .faq__item {
+    padding: var(--s-3) 0;
+  }
+  #order .frame--fill {
+    flex: none;
+    height: 524px;
+    min-height: 524px;
+  }
+}
